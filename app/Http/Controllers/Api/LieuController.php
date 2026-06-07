@@ -33,4 +33,8 @@ class LieuController extends Controller
             'adresse' => $request->adresse,
         ]);
     }
+    public function test()
+    {
+        return 'bienvenue';
+    }
 }
