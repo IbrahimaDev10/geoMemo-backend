@@ -12,7 +12,9 @@ class Lieu extends Model
         'description',
         'latitude',
         'longitude',
-        'adresse'
+        'adresse',
+        'categorie',
+        'is_favorite',
     ];
 
     public function user()

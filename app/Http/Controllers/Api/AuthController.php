@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Laravel\Socialite\Facades\Socialite;
+use Illuminate\Support\Str;
 
 class AuthController extends Controller
 {
@@ -79,5 +81,48 @@ class AuthController extends Controller
             'success' => true,
             'message' => 'Déconnexion réussie'
         ]);
+    }
+  public function googleRedirect()
+    {
+        return Socialite::driver('google')
+            ->stateless()
+            ->redirect();
+    }
+
+    public function googleCallback()
+    {
+        try {
+
+            $googleUser = Socialite::driver('google')
+                ->stateless()
+                ->user();
+
+            $user = User::updateOrCreate(
+                [
+                    'email' => $googleUser->getEmail()
+                ],
+                [
+                    'name' => $googleUser->getName(),
+                    'google_id' => $googleUser->getId(),
+                    'avatar' => $googleUser->getAvatar(),
+                    'password' => bcrypt(Str::random(16))
+                ]
+            );
+
+            $token = $user->createToken('google_token')->plainTextToken;
+
+            return redirect(
+                env('FRONTEND_URL')
+                . '/login-success?token='
+                . urlencode($token)
+            );
+
+        } catch (\Exception $e) {
+
+            return redirect(
+                env('FRONTEND_URL')
+                . '/login-error=google'
+            );
+        }
     }
 }
