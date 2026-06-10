@@ -91,7 +91,7 @@ class AuthController extends Controller
 
     public function googleCallback()
     {
-      /*  try {
+        try {
 
             $googleUser = Socialite::driver('google')
                 ->stateless()
@@ -123,8 +123,8 @@ class AuthController extends Controller
                 env('FRONTEND_URL')
                 . '/login-error=google'
             );
-        } */
-    try {
+        } 
+    /*try {
 
         $googleUser = Socialite::driver('google')
             ->stateless()
@@ -152,6 +152,6 @@ class AuthController extends Controller
     } catch (\Exception $e) {
 
         dd($e->getMessage());
-    }
+    }*/
     }
 }
