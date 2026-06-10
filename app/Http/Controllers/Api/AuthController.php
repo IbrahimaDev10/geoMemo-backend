@@ -124,13 +124,30 @@ class AuthController extends Controller
                 . '/login-error=google'
             );
         } */
-           try {
+    try {
 
         $googleUser = Socialite::driver('google')
             ->stateless()
             ->user();
 
-        dd($googleUser);
+        $user = User::updateOrCreate(
+            [
+                'email' => $googleUser->getEmail()
+            ],
+            [
+                'name' => $googleUser->getName(),
+                'google_id' => $googleUser->getId(),
+                'avatar' => $googleUser->getAvatar(),
+            ]
+        );
+
+        $token = $user->createToken('google_token')->plainTextToken;
+
+        dd(
+            env('FRONTEND_URL')
+            . '/login-success?token='
+            . urlencode($token)
+        );
 
     } catch (\Exception $e) {
 
